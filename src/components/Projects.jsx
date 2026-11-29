@@ -9,7 +9,6 @@ function Project({ p, i }) {
   // a janela cresce e se endireita ao entrar na tela; só transform = leve
   const scale = useTransform(scrollYProgress, [0, 0.4], [0.86, 1])
   const rotateX = useTransform(scrollYProgress, [0, 0.4], [14, 0])
-  const y = useTransform(scrollYProgress, [0, 1], ['6%', '-6%'])
 
   return (
     <article ref={ref} className="showcase">
@@ -26,7 +25,7 @@ function Project({ p, i }) {
             <span className="mono">{p.title.toLowerCase().replace(/\s+/g, '-')}</span>
           </div>
           <div className="window__screen">
-            <motion.img src={p.image} alt={`Tela do ${p.title}`} style={{ y }} loading="lazy" />
+            <img src={p.image} alt={`Tela do ${p.title}`} />
           </div>
         </motion.div>
       </div>
